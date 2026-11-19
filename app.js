@@ -35,33 +35,65 @@ window.initApp = function () {
     requestAnimationFrame(raf);
   }
 
-  /* ---------- Navbar Scroll ---------- */
+  /* ---------- Navbar Scroll & Floating Bottom Dock ---------- */
   const navbar = document.getElementById('navbar');
+  const floatingBottomBar = document.getElementById('floatingBottomBar');
   const sections = document.querySelectorAll('section[id]');
 
   function handleScroll(e) {
     const scrollY = (typeof e === 'object' && e && e.scroll !== undefined) ? e.scroll : window.scrollY;
 
-    // Navbar background
-    if (scrollY > 40) {
-      navbar.classList.add('scrolled');
+    // When visitor comes (top of page): normal header, floating dock hidden
+    // When visitor scrolls: header completely hides, floating bar appears at bottom
+    if (scrollY > 50) {
+      if (navbar) {
+        navbar.classList.add('scrolled');
+        navbar.classList.add('nav-scrolled');
+      }
+      if (floatingBottomBar) {
+        floatingBottomBar.classList.add('is-visible');
+      }
     } else {
-      navbar.classList.remove('scrolled');
+      if (navbar) {
+        navbar.classList.remove('scrolled');
+        navbar.classList.remove('nav-scrolled');
+      }
+      if (floatingBottomBar) {
+        floatingBottomBar.classList.remove('is-visible');
+      }
     }
 
-    // Active nav link
+    // Active nav link synchronization for both header and floating bar
     sections.forEach((section) => {
-      const top = section.offsetTop - 120;
+      const top = section.offsetTop - 140;
       const bottom = top + section.offsetHeight;
       const id = section.getAttribute('id');
-      const link = document.querySelector(`.nav-link[href="#${id}"]`);
-      if (link) {
-        if (scrollY >= top && scrollY < bottom) {
-          link.classList.add('active');
-        } else {
-          link.classList.remove('active');
-        }
+      const allLinks = document.querySelectorAll(`.nav-link[href="#${id}"], .floating-link[href="#${id}"]`);
+      if (scrollY >= top && scrollY < bottom) {
+        allLinks.forEach((l) => l.classList.add('active'));
+      } else {
+        allLinks.forEach((l) => l.classList.remove('active'));
       }
+    });
+  }
+
+  // Smooth scroll click handler for floating dock links
+  if (floatingBottomBar) {
+    floatingBottomBar.querySelectorAll('.floating-link').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            if (lenisInstance) {
+              lenisInstance.scrollTo(target, { offset: -20 });
+            } else {
+              target.scrollIntoView({ behavior: 'smooth' });
+            }
+          }
+        }
+      });
     });
   }
 
@@ -172,21 +204,11 @@ window.initApp = function () {
     });
   }
 
-  /* ---------- Profile Zoom Modal & Admin Auth Flow ---------- */
-  const profileDropdown = document.getElementById('profile-avatar-wrapper') || document.getElementById('profile-dropdown-wrapper');
+  /* ---------- Profile Zoom Modal ---------- */
   const profileBtn = document.getElementById('nav-profile-btn');
   const profileZoomModal = document.getElementById('profile-zoom-modal');
   const profileZoomClose = document.getElementById('profile-zoom-close');
   const profileZoomOverlay = document.getElementById('profile-zoom-overlay');
-  const profileZoomAdminBtn = document.getElementById('profile-zoom-admin-btn');
-  const openAdminBtn = document.getElementById('open-admin-auth-btn');
-  const authModal = document.getElementById('admin-auth-modal');
-  const authClose = document.getElementById('admin-auth-close');
-  const authOverlay = document.getElementById('admin-auth-overlay');
-  const authForm = document.getElementById('admin-auth-form');
-  const authUserInput = document.getElementById('admin-auth-user');
-  const authPassInput = document.getElementById('admin-auth-pass');
-  const authError = document.getElementById('admin-auth-error');
 
   function openProfileZoomModal() {
     if (!profileZoomModal) return;
@@ -197,36 +219,6 @@ window.initApp = function () {
   function closeProfileZoomModal() {
     if (!profileZoomModal) return;
     profileZoomModal.classList.add('hidden');
-    if (!authModal || authModal.classList.contains('hidden')) {
-      document.body.style.overflow = '';
-    }
-  }
-
-  function openAdminAuthModal() {
-    closeProfileZoomModal();
-    if (profileDropdown) profileDropdown.classList.remove('open');
-
-    // If already authenticated in current session, jump straight to editor
-    if (sessionStorage.getItem('admin_authenticated') === 'true') {
-      window.location.href = 'admin.html';
-      return;
-    }
-
-    if (authModal) {
-      authModal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-      if (authError) authError.style.display = 'none';
-      if (authUserInput) {
-        authUserInput.value = '';
-        setTimeout(() => authUserInput.focus(), 150);
-      }
-      if (authPassInput) authPassInput.value = '';
-    }
-  }
-
-  function closeAdminAuthModal() {
-    if (!authModal) return;
-    authModal.classList.add('hidden');
     document.body.style.overflow = '';
   }
 
@@ -239,54 +231,6 @@ window.initApp = function () {
 
   if (profileZoomClose) profileZoomClose.addEventListener('click', closeProfileZoomModal);
   if (profileZoomOverlay) profileZoomOverlay.addEventListener('click', closeProfileZoomModal);
-
-  if (profileZoomAdminBtn) {
-    profileZoomAdminBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      openAdminAuthModal();
-    });
-  }
-
-  if (openAdminBtn) {
-    openAdminBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      openAdminAuthModal();
-    });
-  }
-
-  if (authClose) authClose.addEventListener('click', closeAdminAuthModal);
-  if (authOverlay) authOverlay.addEventListener('click', closeAdminAuthModal);
-
-  if (authForm) {
-    authForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const user = (authUserInput ? authUserInput.value : '').trim();
-      const pass = (authPassInput ? authPassInput.value : '').trim();
-
-      if (user === 'admin' && pass === 'admin') {
-        sessionStorage.setItem('admin_authenticated', 'true');
-        const submitBtn = document.getElementById('admin-auth-submit');
-        if (submitBtn) {
-          submitBtn.innerHTML = `<i class="fa-solid fa-check"></i> <span>Authorized...</span>`;
-          submitBtn.style.background = '#2e7d32';
-        }
-        setTimeout(() => {
-          window.location.href = 'admin.html';
-        }, 350);
-      } else {
-        if (authError) {
-          authError.style.display = 'flex';
-          authError.style.animation = 'none';
-          authError.offsetHeight; /* trigger reflow */
-          authError.style.animation = 'shake 0.3s ease';
-        }
-        if (authPassInput) {
-          authPassInput.value = '';
-          authPassInput.focus();
-        }
-      }
-    });
-  }
 
   /* ---------- Hamburger Mobile Menu ---------- */
   const hamburger = document.getElementById('hamburger');
@@ -744,14 +688,13 @@ window.initApp = function () {
     if (typeof closeCertModal === 'function') closeCertModal();
     if (typeof closeResumeModal === 'function') closeResumeModal();
     if (typeof closeProfileZoomModal === 'function') closeProfileZoomModal();
-    if (typeof closeAdminAuthModal === 'function') closeAdminAuthModal();
     document.body.style.overflow = '';
   }
 
   // Universal click delegation for all modal close buttons and overlays
   document.addEventListener('click', (e) => {
     // Check if a close button (or icon inside it) was clicked
-    const closeTrigger = e.target.closest('.modal-close, .modal-close-btn, .resume-modal-close, .cert-modal-close, #modal-close, #cert-modal-close, #resume-modal-close, #profile-zoom-close, #admin-auth-close');
+    const closeTrigger = e.target.closest('.modal-close, .modal-close-btn, .resume-modal-close, .cert-modal-close, #modal-close, #cert-modal-close, #resume-modal-close, #profile-zoom-close');
     if (closeTrigger) {
       e.preventDefault();
       e.stopPropagation();
@@ -760,7 +703,6 @@ window.initApp = function () {
         if (parentModal.id === 'cert-modal') closeCertModal();
         else if (parentModal.id === 'resume-modal') closeResumeModal();
         else if (parentModal.id === 'profile-zoom-modal') closeProfileZoomModal();
-        else if (parentModal.id === 'admin-auth-modal') closeAdminAuthModal();
         else {
           parentModal.classList.add('hidden');
           syncBodyScroll();
@@ -778,7 +720,6 @@ window.initApp = function () {
       if (parentModal.id === 'cert-modal') closeCertModal();
       else if (parentModal.id === 'resume-modal') closeResumeModal();
       else if (parentModal.id === 'profile-zoom-modal') closeProfileZoomModal();
-      else if (parentModal.id === 'admin-auth-modal') closeAdminAuthModal();
       else {
         parentModal.classList.add('hidden');
         syncBodyScroll();
@@ -877,108 +818,6 @@ window.initApp = function () {
     });
   });
 
-  /* ---------- Academic Journey Pure Horizontal Wheel & Runway Controls ---------- */
-  const eduSection = document.getElementById('education');
-  const runway = document.getElementById('journeyRunway');
-  const prevBtn = document.getElementById('journeyPrevBtn');
-  const nextBtn = document.getElementById('journeyNextBtn');
-
-  if (eduSection && runway) {
-    let targetScrollLeft = runway.scrollLeft;
-    let isWheeling = false;
-    let animFrame = null;
-
-    function lerpScroll() {
-      const current = runway.scrollLeft;
-      const diff = targetScrollLeft - current;
-      if (Math.abs(diff) > 0.8) {
-        runway.scrollLeft = current + diff * 0.22;
-        animFrame = requestAnimationFrame(lerpScroll);
-      } else {
-        runway.scrollLeft = targetScrollLeft;
-        isWheeling = false;
-        animFrame = null;
-      }
-    }
-
-    // Intercept wheel events when mouse is over Academic Journey section
-    eduSection.addEventListener('wheel', (e) => {
-      if (window.innerWidth <= 768) return; // Native swipe behavior on mobile
-
-      const maxScroll = runway.scrollWidth - runway.clientWidth;
-      if (maxScroll <= 5) return;
-
-      const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-      if (!delta) return;
-
-      const atStart = targetScrollLeft <= 5 && delta < 0;
-      const atEnd = targetScrollLeft >= maxScroll - 5 && delta > 0;
-
-      // Inside horizontal path: convert vertical wheel directly into smooth horizontal scroll
-      if (!atStart && !atEnd) {
-        e.preventDefault();
-        if (e.stopPropagation) e.stopPropagation();
-
-        targetScrollLeft = Math.max(0, Math.min(maxScroll, targetScrollLeft + delta * 1.35));
-
-        if (!isWheeling) {
-          isWheeling = true;
-          animFrame = requestAnimationFrame(lerpScroll);
-        }
-      } else {
-        // At the start or end bounds: let page scroll vertically to previous/next section
-        targetScrollLeft = runway.scrollLeft;
-        if (animFrame) {
-          cancelAnimationFrame(animFrame);
-          animFrame = null;
-          isWheeling = false;
-        }
-      }
-    }, { passive: false });
-
-    // Next / Prev buttons scroll horizontally
-    if (prevBtn) {
-      prevBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        targetScrollLeft = Math.max(0, runway.scrollLeft - 320);
-        runway.scrollTo({ left: targetScrollLeft, behavior: 'smooth' });
-      });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const maxScroll = runway.scrollWidth - runway.clientWidth;
-        targetScrollLeft = Math.min(maxScroll, runway.scrollLeft + 320);
-        runway.scrollTo({ left: targetScrollLeft, behavior: 'smooth' });
-      });
-    }
-
-    // Drag-to-scroll interaction on runway
-    let isDown = false;
-    let startX = 0;
-    let startScrollLeft = 0;
-
-    runway.addEventListener('mousedown', (e) => {
-      isDown = true;
-      startX = e.pageX - runway.offsetLeft;
-      startScrollLeft = runway.scrollLeft;
-      targetScrollLeft = runway.scrollLeft;
-    });
-
-    window.addEventListener('mouseup', () => {
-      isDown = false;
-    });
-
-    runway.addEventListener('mousemove', (e) => {
-      if (!isDown) return;
-      e.preventDefault();
-      const x = e.pageX - runway.offsetLeft;
-      const walk = (x - startX) * 1.4;
-      runway.scrollLeft = startScrollLeft - walk;
-      targetScrollLeft = runway.scrollLeft;
-    });
-  }
 };
 
 /* Auto-run initApp on DOM ready in case render.js runs asynchronously */

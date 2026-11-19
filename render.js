@@ -95,13 +95,8 @@
             currentData[key] = fileData[key];
           }
         }
-        if (Array.isArray(currentData.projects) && Array.isArray(fileData.projects)) {
-          currentData.projects.forEach((proj, idx) => {
-            const fileProj = fileData.projects[idx];
-            if (fileProj && (!proj.video || proj.video === '')) {
-              if (fileProj.video) proj.video = fileProj.video;
-            }
-          });
+        if (Array.isArray(fileData.projects)) {
+          currentData.projects = fileData.projects;
         }
       }
       sanitizeLegacyData(currentData);
@@ -757,201 +752,108 @@
   }
 
   function renderProjects(d) {
-    const grid = document.getElementById('projectGrid');
-    const noResults = document.getElementById('noResults');
-    if (!grid) return;
-
+    const showcaseFlow = document.getElementById('projectShowcaseFlow');
     const projs = d.projects || [];
     toggleSectionVisibility('projects', d.sectionVisibility?.projects !== false && projs.length > 0);
+    if (!showcaseFlow) return;
 
-    function typeIcon(type) {
-      if (type === 'hardware') return 'cpu';
-      if (type === 'tool') return 'wrench';
-      return 'globe';
-    }
+    // Normalize & populate each screen from d.projects
+    projs.forEach((proj, idx) => {
+      if (idx > 3) return; // 4 screens total across the 3 stages
 
-    function defaultStatIcon(idx) {
-      const icons = ['gauge', 'zap', 'activity', 'layers', 'book-open', 'bot', 'cloud', 'shield-check', 'wifi-off', 'radar', 'navigation', 'battery-charging', 'trending-up', 'wifi', 'bell', 'users', 'bar-chart-3', 'target'];
-      return icons[idx % icons.length];
-    }
+      const titleEl = document.getElementById(`projTitle${idx}`);
+      if (titleEl && proj.title) titleEl.textContent = proj.title;
 
-    function renderFiltered(filter = 'all') {
-      grid.innerHTML = '';
-      const filtered = filter === 'all'
-        ? projs
-        : projs.filter(p => (p.type || '').toLowerCase() === filter.toLowerCase());
+      const descEl = document.getElementById(`projDesc${idx}`);
+      if (descEl && proj.description) descEl.textContent = proj.description;
 
-      if (!filtered.length) {
-        if (noResults) noResults.style.display = 'block';
-        return;
+      const techEl = document.getElementById(`projTech${idx}`);
+      if (techEl && Array.isArray(proj.tech)) {
+        techEl.innerHTML = proj.tech.map(t => `<span class="tech-tag">${esc(t)}</span>`).join('');
       }
-      if (noResults) noResults.style.display = 'none';
 
-      filtered.forEach((project, index) => {
-        const card = document.createElement('article');
-        card.className = 'project-card';
-        card.style.animationDelay = `${index * 60}ms`;
-
-        // Normalize stats
-        let statsList = [];
-        if (Array.isArray(project.stats)) {
-          statsList = project.stats.map((s, sIdx) => {
-            if (Array.isArray(s)) {
-              return { val: s[0], lbl: s[1], icon: defaultStatIcon(sIdx) };
-            } else if (typeof s === 'object' && s !== null) {
-              return { val: s.value || s.val || '', lbl: s.label || s.lbl || '', icon: s.icon || defaultStatIcon(sIdx) };
-            }
-            return { val: String(s), lbl: '', icon: defaultStatIcon(sIdx) };
-          });
-        }
-
-        const statsHtml = statsList.map(stat => `
-          <div class="stat-item">
-            <i data-lucide="${esc(stat.icon)}" class="stat-icon"></i>
-            <div class="stat-item-text">
-              <strong>${esc(stat.val)}</strong>
-              <span>${esc(stat.lbl)}</span>
-            </div>
-          </div>
-        `).join('');
-
-        const techHtml = Array.isArray(project.tech) ? project.tech.map(tech => `
-          <span class="tech">${esc(tech)}</span>
-        `).join('') : '';
-
-        const githubLink = project.github
-          ? `<a class="action-icon-link" href="${esc(project.github)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i data-lucide="github"></i></a>`
-          : '';
-
-        const demoLink = project.demo
-          ? `<a class="action-icon-link" href="${esc(project.demo)}" target="_blank" rel="noopener noreferrer" aria-label="Live Demo"><i data-lucide="external-link"></i></a>`
-          : '';
-
-        const isVideoUrl = (url) => typeof url === 'string' && (/\.(mp4|webm|mov|m4v)($|\?)/i.test(url) || url.includes('/video'));
-        const videoSrc = project.video || (isVideoUrl(project.image) ? project.image : '');
-        const posterSrc = project.image && !isVideoUrl(project.image)
-          ? optimizeImageUrl(project.image, 800, 82)
-          : '';
-
-        let mediaHtml = '';
-        if (videoSrc) {
-          mediaHtml = `
-            <div class="project-image project-video-wrapper">
-              <video class="project-video"
-                     src="${esc(videoSrc)}"
-                     ${posterSrc ? `poster="${esc(posterSrc)}"` : ''}
-                     autoplay loop muted playsinline
-                     preload="metadata"
-                     disablepictureinpicture
-                     disableremoteplayback>
-              </video>
-              <div class="project-video-loader" title="Buffering...">
-                <div class="project-spinner-circle"></div>
-              </div>
-              <button type="button" class="project-video-replay-btn" title="Replay Video" aria-label="Replay Video">
-                <i class="fa-solid fa-rotate-left"></i>
-              </button>
-              <div class="project-type">
-                <i data-lucide="${typeIcon(project.type)}"></i>
-                ${esc(project.typeLabel || (project.type ? project.type.toUpperCase() : 'WEB APP'))}
-              </div>
-            </div>`;
+      const githubEl = document.getElementById(`projGithub${idx}`);
+      if (githubEl) {
+        if (proj.github) {
+          githubEl.href = esc(proj.github);
+          githubEl.style.display = 'inline-flex';
         } else {
-          mediaHtml = `
-            <div class="project-image">
-              <img src="${esc(optimizeImageUrl(project.image, 800, 82))}" alt="${esc(project.title)}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80';">
-              <div class="project-type">
-                <i data-lucide="${typeIcon(project.type)}"></i>
-                ${esc(project.typeLabel || (project.type ? project.type.toUpperCase() : 'WEB APP'))}
-              </div>
-            </div>`;
+          githubEl.style.display = 'none';
         }
-
-        card.innerHTML = `
-          ${mediaHtml}
-          <div class="project-body">
-            <h3 class="project-title">${esc(project.title)}</h3>
-            <p class="project-description">${esc(project.description)}</p>
-
-            ${statsHtml ? `<div class="project-stats">${statsHtml}</div>` : ''}
-
-            <div class="card-footer">
-              <div class="tech-stack">
-                ${techHtml}
-              </div>
-              <div class="project-actions">
-                ${githubLink}
-                ${demoLink}
-              </div>
-            </div>
-          </div>
-        `;
-
-        // Wire video buffering spinner, replay restart button, and autoplay observer
-        const video = card.querySelector('.project-video');
-        const loader = card.querySelector('.project-video-loader');
-        const replayBtn = card.querySelector('.project-video-replay-btn');
-
-        if (video) {
-          const hideLoader = () => { if (loader) loader.classList.remove('is-buffering'); };
-          const showLoader = () => { if (loader) loader.classList.add('is-buffering'); };
-
-          video.addEventListener('playing', hideLoader);
-          video.addEventListener('canplay', hideLoader);
-          video.addEventListener('waiting', showLoader);
-          video.addEventListener('loadstart', showLoader);
-          video.addEventListener('seeking', showLoader);
-          video.addEventListener('seeked', hideLoader);
-          video.addEventListener('stalled', showLoader);
-
-          if (replayBtn) {
-            replayBtn.addEventListener('click', (e) => {
-              e.stopPropagation();
-              e.preventDefault();
-              replayBtn.classList.add('clicked');
-              setTimeout(() => replayBtn.classList.remove('clicked'), 450);
-              try {
-                video.currentTime = 0;
-                const p = video.play();
-                if (p && typeof p.catch === 'function') p.catch(() => {});
-              } catch (err) {}
-            });
-          }
-
-          if ('IntersectionObserver' in window) {
-            const obs = new IntersectionObserver((entries) => {
-              entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                  const p = video.play();
-                  if (p && typeof p.catch === 'function') p.catch(() => {});
-                } else {
-                  video.pause();
-                }
-              });
-            }, { threshold: 0.15 });
-            obs.observe(card);
-          }
-        }
-
-        grid.appendChild(card);
-      });
-
-      if (window.lucide) {
-        lucide.createIcons();
       }
-    }
 
-    // Bind filter buttons
-    const filterButtons = document.querySelectorAll('.filters .filter');
-    filterButtons.forEach(button => {
-      button.onclick = () => {
-        filterButtons.forEach(btn => btn.classList.remove('active'));
-        button.classList.add('active');
-        renderFiltered(button.dataset.filter);
+      const video = document.getElementById(`videoScreen${idx}`);
+      const standby = document.getElementById(`standby${idx}`);
+
+      if (video) {
+        const isVideoUrl = (url) => typeof url === 'string' && (/\.(mp4|webm|mov|m4v)($|\?)/i.test(url) || url.includes('/video') || url.includes('assets/videos'));
+        const videoSrc = proj.video || (isVideoUrl(proj.image) ? proj.image : '');
+        const posterSrc = proj.image && !isVideoUrl(proj.image) ? optimizeImageUrl(proj.image, 1200, 82) : '';
+
+        if (posterSrc) {
+          video.poster = posterSrc;
+        }
+
+        if (videoSrc) {
+          if (!video.src || (!video.src.endsWith(videoSrc) && video.getAttribute('src') !== videoSrc)) {
+            video.src = videoSrc;
+            video.load();
+          }
+          if (standby) standby.classList.add('is-hidden');
+          const p = video.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } else if (video.getAttribute('src')) {
+          if (standby) standby.classList.add('is-hidden');
+          const p = video.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+
+        const hideStandby = () => { if (standby) standby.classList.add('is-hidden'); };
+        video.addEventListener('playing', hideStandby);
+        video.addEventListener('canplay', hideStandby);
+      }
+    });
+
+    // Wire sleek audio toggle buttons
+    document.querySelectorAll('.screen-audio-toggle').forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        const screen = btn.closest('.screen-frame');
+        if (!screen) return;
+        const video = screen.querySelector('video');
+        if (!video) return;
+        video.muted = !video.muted;
+        if (video.muted) {
+          btn.innerHTML = '<i data-lucide="volume-x"></i>';
+        } else {
+          btn.innerHTML = '<i data-lucide="volume-2"></i>';
+        }
+        if (window.lucide) lucide.createIcons();
       };
     });
 
-    renderFiltered('all');
+    // IntersectionObserver to auto play/pause screens in viewport
+    if ('IntersectionObserver' in window) {
+      const videoObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const video = entry.target.querySelector('video');
+          if (!video) return;
+          if (entry.isIntersecting) {
+            const p = video.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll('.screen-frame').forEach(frame => videoObs.observe(frame));
+    }
+
+    if (window.lucide) {
+      lucide.createIcons();
+    }
   }
 
   function renderStats(d) {
@@ -1146,239 +1048,123 @@
     `;
   }
 
-  function renderEducation(d) {
-    toggleSectionVisibility('education', d.sectionVisibility?.education !== false);
-    const edu = d.education;
-    if (!edu) return;
-
-    // Heading & Subtitle
-    const headingEl = document.querySelector('#education .section-title');
-    if (headingEl && edu.heading) {
-      const match = String(edu.heading).match(/^(\d+\.?)\s*(.*)$/);
-      if (match) {
-        headingEl.innerHTML = `${esc(match[1])} <span>${esc(match[2])}</span>`;
-      } else {
-        headingEl.textContent = edu.heading;
-      }
-    }
-    const subEl = document.querySelector('#education .journey-subtitle');
-    if (subEl && edu.subtitle) subEl.textContent = edu.subtitle;
-
-    // Card 1: Class 10th
-    const card10 = document.querySelector('.snake-step.step-top:first-of-type');
-    if (card10 && edu.class10) {
-      const c = edu.class10;
-      const badge = card10.querySelector('.step-badge-top');
-      if (badge && c.badge) badge.innerHTML = `<i class="fa-solid fa-school"></i> ${esc(c.badge)}`;
-      const title = card10.querySelector('.step-title');
-      if (title && c.title) title.textContent = c.title;
-      const school = card10.querySelector('.step-school');
-      if (school && c.school) school.textContent = c.school;
-      const loc = card10.querySelector('.step-location');
-      if (loc && c.location) loc.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${esc(c.location)}`;
-      const score = card10.querySelector('.score-val');
-      if (score && c.score) score.textContent = c.score;
-      const footer = card10.querySelector('.step-footer-text');
-      if (footer && c.footer) footer.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${esc(c.footer)}`;
-    }
-
-    // Timeline Gap
-    const gap = document.querySelector('.snake-timeline-gap');
-    if (gap && edu.timelineGap) {
-      const g = edu.timelineGap;
-      const dur = gap.querySelector('.span-duration');
-      if (dur && g.duration) dur.textContent = g.duration;
-      const desc = gap.querySelector('.span-desc');
-      if (desc && g.desc) desc.textContent = g.desc;
-    }
-
-    // Card 2: Class 12th
-    const card12 = document.querySelector('.snake-step.step-bottom:not(.step-dummy)');
-    if (card12 && edu.class12) {
-      const c = edu.class12;
-      const badge = card12.querySelector('.step-badge-top');
-      if (badge && c.badge) badge.innerHTML = `<i class="fa-solid fa-atom"></i> ${esc(c.badge)}`;
-      const title = card12.querySelector('.step-title');
-      if (title && c.title) title.textContent = c.title;
-      const school = card12.querySelector('.step-school');
-      if (school && c.school) school.textContent = c.school;
-      const loc = card12.querySelector('.step-location');
-      if (loc && c.location) loc.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${esc(c.location)}`;
-      const score = card12.querySelector('.score-val');
-      if (score && c.score) score.textContent = c.score;
-      const footer = card12.querySelector('.step-footer-text');
-      if (footer && c.footer) footer.innerHTML = `<i class="fa-solid fa-clock-rotate-left"></i> ${esc(c.footer)}`;
-    }
-
-    // Card 3: Dummy 1
-    const dummy1 = document.querySelector('.snake-step.step-top.step-dummy');
-    if (dummy1 && edu.dummy1) {
-      const c = edu.dummy1;
-      const badge = dummy1.querySelector('.step-badge-top');
-      if (badge && c.badge) badge.innerHTML = `<i class="fa-solid fa-pen-to-square"></i> ${esc(c.badge)}`;
-      const title = dummy1.querySelector('.step-title');
-      if (title && c.title) title.textContent = c.title;
-      const school = dummy1.querySelector('.step-school');
-      if (school && c.school) school.textContent = c.school;
-      const loc = dummy1.querySelector('.step-location');
-      if (loc && c.location) loc.innerHTML = `<i class="fa-solid fa-laptop-code"></i> ${esc(c.location)}`;
-      const score = dummy1.querySelector('.score-val');
-      if (score && c.phase) score.textContent = c.phase;
-      const footer = dummy1.querySelector('.step-footer-text');
-      if (footer && c.footer) footer.innerHTML = `<i class="fa-solid fa-circle-info"></i> ${esc(c.footer)}`;
-    }
-
-    // Card 4: College
-    const college = document.querySelector('.snake-step.step-featured');
-    if (college && edu.college) {
-      const c = edu.college;
-      const badge = college.querySelector('.step-badge-top');
-      if (badge && c.badge) badge.innerHTML = `<i class="fa-solid fa-crown"></i> ${esc(c.badge)}`;
-      const title = college.querySelector('.step-title');
-      if (title && c.title) title.textContent = c.title;
-      const school = college.querySelector('.step-school');
-      if (school && c.school) school.textContent = c.school;
-      const loc = college.querySelector('.step-location');
-      if (loc && c.location) loc.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${esc(c.location)}`;
-      const score = college.querySelector('.score-val');
-      if (score && c.cgpa) score.textContent = c.cgpa;
-      const yearPill = college.querySelector('.featured-year-pill');
-      if (yearPill && c.years) yearPill.innerHTML = `<i class="fa-regular fa-calendar"></i> ${esc(c.years)}`;
-      const footer = college.querySelector('.step-footer-text');
-      if (footer && c.footer) footer.innerHTML = `<span class="pulse-indicator"></span> ${esc(c.footer)}`;
-
-      if (Array.isArray(c.tags) && c.tags.length > 0) {
-        const tagsWrap = college.querySelector('.step-tags-wrap');
-        if (tagsWrap) {
-          tagsWrap.innerHTML = c.tags.map(t => `<span class="step-tag">${esc(t)}</span>`).join('');
-        }
-      }
-    }
-
-    // Card 5: Dummy 2
-    const dummy2 = document.querySelector('.snake-step.step-bottom.step-dummy');
-    if (dummy2 && edu.dummy2) {
-      const c = edu.dummy2;
-      const badge = dummy2.querySelector('.step-badge-top');
-      if (badge && c.badge) badge.innerHTML = `<i class="fa-solid fa-pen-to-square"></i> ${esc(c.badge)}`;
-      const title = dummy2.querySelector('.step-title');
-      if (title && c.title) title.textContent = c.title;
-      const school = dummy2.querySelector('.step-school');
-      if (school && c.school) school.textContent = c.school;
-      const loc = dummy2.querySelector('.step-location');
-      if (loc && c.location) loc.innerHTML = `<i class="fa-solid fa-microchip"></i> ${esc(c.location)}`;
-      const score = dummy2.querySelector('.score-val');
-      if (score && c.phase) score.textContent = c.phase;
-      const footer = dummy2.querySelector('.step-footer-text');
-      if (footer && c.footer) footer.innerHTML = `<i class="fa-solid fa-circle-info"></i> ${esc(c.footer)}`;
-    }
-
-    // Card 6: Continuation
-    const cont = document.querySelector('.snake-step.step-continuation');
-    if (cont && edu.continuation) {
-      const c = edu.continuation;
-      const sig = cont.querySelector('.signal-text');
-      if (sig && c.signal) sig.textContent = c.signal;
-      const title = cont.querySelector('.continuation-title');
-      if (title && c.title) title.textContent = c.title;
-      const desc = cont.querySelector('.continuation-desc');
-      if (desc && c.desc) desc.textContent = c.desc;
-      const beam = cont.querySelector('.beam-arrow');
-      if (beam && c.beam) beam.innerHTML = `${esc(c.beam)} &nbsp;<i class="fa-solid fa-arrow-right-long"></i>`;
-    }
-  }
-
   function renderContact(d) {
     const ct = d.contact || {};
     const socials = d.socials || {};
     const id = d.identity || {};
+    const primaryEmail = socials.email || 'anupamyadav6477@gmail.com';
 
     toggleSectionVisibility('contact', d.sectionVisibility?.contact !== false);
 
-    // Email card
+    // Email Pill Text & Start Project Button
+    const emailText = document.getElementById('contactEmailText');
+    if (emailText) emailText.textContent = primaryEmail;
+
+    const startProjectBtn = document.getElementById('startProjectBtn');
+    if (startProjectBtn) {
+      startProjectBtn.href = `mailto:${primaryEmail}?subject=${encodeURIComponent("Project Inquiry — Let's Build Something Great")}`;
+    }
+
+    // Social Dock Tiles
+    const dockGithub = document.getElementById('dock-github');
+    if (dockGithub && socials.github) dockGithub.href = socials.github;
+
+    const dockLinkedin = document.getElementById('dock-linkedin');
+    if (dockLinkedin && socials.linkedin) dockLinkedin.href = socials.linkedin;
+
+    const dockX = document.getElementById('dock-x');
+    if (dockX) {
+      if (socials.x || socials.twitter) {
+        dockX.href = socials.x || socials.twitter;
+      }
+    }
+
+    const dockLeetcode = document.getElementById('dock-leetcode');
+    if (dockLeetcode && socials.leetcode) dockLeetcode.href = socials.leetcode;
+
+    // Email Copy Handler with Visual Feedback
+    const emailPill = document.getElementById('contactEmailPill');
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const copyTooltip = document.getElementById('copyTooltip');
+    const copyIcon = copyBtn ? copyBtn.querySelector('.copy-svg-icon') : null;
+    const checkIcon = copyBtn ? copyBtn.querySelector('.check-svg-icon') : null;
+
+    function doCopyEmail(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      const emailToCopy = primaryEmail.trim();
+
+      const showFeedback = () => {
+        if (copyTooltip) copyTooltip.classList.add('show-tooltip');
+        if (copyIcon) copyIcon.style.display = 'none';
+        if (checkIcon) checkIcon.style.display = 'inline-block';
+        if (emailPill) emailPill.classList.add('copied');
+        clearTimeout(window._copyEmailTimeout);
+        window._copyEmailTimeout = setTimeout(() => {
+          if (copyTooltip) copyTooltip.classList.remove('show-tooltip');
+          if (copyIcon) copyIcon.style.display = 'inline-block';
+          if (checkIcon) checkIcon.style.display = 'none';
+          if (emailPill) emailPill.classList.remove('copied');
+        }, 2200);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(emailToCopy).then(showFeedback).catch(() => {
+          fallbackCopy(emailToCopy);
+          showFeedback();
+        });
+      } else {
+        fallbackCopy(emailToCopy);
+        showFeedback();
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {}
+      document.body.removeChild(ta);
+    }
+
+    if (copyBtn && !copyBtn._bound) {
+      copyBtn._bound = true;
+      copyBtn.addEventListener('click', doCopyEmail);
+    }
+
+    if (emailPill && !emailPill._bound) {
+      emailPill._bound = true;
+      emailPill.addEventListener('click', (e) => {
+        if (e.target !== copyBtn && !copyBtn.contains(e.target)) {
+          doCopyEmail(e);
+        }
+      });
+      emailPill.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          doCopyEmail(e);
+        }
+      });
+    }
+
+    // Legacy card fallbacks (if any present elsewhere)
     const emailCard = document.getElementById('contact-card-email');
-    const emailVal = document.getElementById('contact-val-email');
-    if (emailCard && socials.email) {
-      emailCard.href = `mailto:${socials.email}`;
-      if (emailVal) emailVal.textContent = socials.email;
-    }
-
-    // Phone card
-    const phoneCard = document.getElementById('contact-card-phone');
-    const phoneVal = document.getElementById('contact-val-phone');
-    if (phoneCard) {
-      if (ct.phone) {
-        phoneCard.href = `tel:${ct.phone.replace(/\s/g, '')}`;
-        if (phoneVal) phoneVal.textContent = ct.phone;
-        phoneCard.style.display = '';
-      } else {
-        phoneCard.style.display = 'none';
-      }
-    }
-
-    // LinkedIn card
+    if (emailCard && socials.email) emailCard.href = `mailto:${socials.email}`;
     const linkedinCard = document.getElementById('contact-card-linkedin');
-    const linkedinVal = document.getElementById('contact-val-linkedin');
-    if (linkedinCard) {
-      if (socials.linkedin) {
-        linkedinCard.href = socials.linkedin;
-        const clean = socials.linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com\/in\//, '').replace(/\/$/, '');
-        if (linkedinVal) linkedinVal.textContent = clean || 'LinkedIn';
-        linkedinCard.style.display = '';
-      } else {
-        linkedinCard.style.display = 'none';
-      }
-    }
-
-    // GitHub card
+    if (linkedinCard && socials.linkedin) linkedinCard.href = socials.linkedin;
     const githubCard = document.getElementById('contact-card-github');
-    const githubVal = document.getElementById('contact-val-github');
-    if (githubCard) {
-      if (socials.github) {
-        githubCard.href = socials.github;
-        const clean = socials.github.replace(/^https?:\/\/(www\.)?github\.com\//, '').replace(/\/$/, '');
-        if (githubVal) githubVal.textContent = clean || 'GitHub';
-        githubCard.style.display = '';
-      } else {
-        githubCard.style.display = 'none';
-      }
-    }
-
-    // LeetCode card
+    if (githubCard && socials.github) githubCard.href = socials.github;
     const leetcodeCard = document.getElementById('contact-card-leetcode');
-    const leetcodeVal = document.getElementById('contact-val-leetcode');
-    if (leetcodeCard) {
-      if (socials.leetcode) {
-        leetcodeCard.href = socials.leetcode;
-        const clean = socials.leetcode.replace(/^https?:\/\/(www\.)?leetcode\.com\/u\//, '').replace(/\/$/, '');
-        if (leetcodeVal) leetcodeVal.textContent = clean ? `u/${clean}` : 'LeetCode';
-        leetcodeCard.style.display = '';
-      } else {
-        leetcodeCard.style.display = 'none';
-      }
-    }
-
-    // Resume card
-    const resumeCard = document.getElementById('contact-card-resume');
-    if (resumeCard) {
-      if (id.resumeUrl) {
-        resumeCard.href = id.resumeUrl;
-        resumeCard.style.display = '';
-      } else {
-        resumeCard.style.display = 'none';
-      }
-    }
-
-    // Form action & placeholder
-    const form = document.querySelector('.contact-form');
-    if (form && socials.email) {
-      form.action = `mailto:${socials.email}`;
-      const msgPlaceholder = form.querySelector('textarea');
-      if (msgPlaceholder) {
-        const firstName = (d.identity?.name || '').split(' ')[0];
-        msgPlaceholder.placeholder = `Hello ${firstName}...`;
-      }
-    }
+    if (leetcodeCard && socials.leetcode) leetcodeCard.href = socials.leetcode;
   }
 
   function renderFooter(d) {
@@ -1404,7 +1190,6 @@
     renderProjects(data);
     renderStats(data);
     renderCertificates(data);
-    renderEducation(data);
     renderResume(data);
     renderContact(data);
     renderFooter(data);

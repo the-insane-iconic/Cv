@@ -23,7 +23,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <!-- Preload Hero Arch Image with Global WebP Edge CDN (13 KB instead of 1.5 MB) -->
@@ -40,7 +40,7 @@
 <body>
   <canvas id="bg-canvas"></canvas>
 
-  <nav class="navbar scrolled" id="navbar">
+  <nav class="navbar" id="navbar">
     <div class="nav-container">
       <!-- Populated by render.js -->
       <a href="#hero" class="nav-logo" id="nav-logo">Cryo<span>-Byte</span></a>
@@ -50,7 +50,6 @@
         <a href="#experience" class="nav-link active">Experience</a>
         <a href="#projects" class="nav-link">Projects</a>
         <a href="#achievements" class="nav-link">Achievements</a>
-        <a href="#education" class="nav-link">Education</a>
         <a href="#contact" class="nav-link">Contact</a>
       </div>
       <div class="nav-actions">
@@ -58,7 +57,7 @@
           <i class="fa-solid fa-moon"></i>
         </button>
         <div class="profile-avatar-wrapper" id="profile-avatar-wrapper">
-          <button class="nav-profile-btn nav-avatar-btn" id="nav-profile-btn" title="View Profile &amp; Admin Login" aria-label="View Profile &amp; Admin Login">
+          <button class="nav-profile-btn nav-avatar-btn" id="nav-profile-btn" title="View Profile" aria-label="View Profile">
             <img class="nav-profile-avatar" id="nav-profile-avatar" src="https://wsrv.nl/?url=https%3A%2F%2Feikxrpaakhhmpgtjrlhq.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fprojeect%2520images%2F1st.png&amp;w=200&amp;output=webp&amp;q=82" alt="Profile" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=200&amp;q=80';" />
             <span class="avatar-status-dot" title="Active"></span>
           </button>
@@ -67,6 +66,18 @@
           <i class="fa-solid fa-bars"></i>
         </div>
       </div>
+    </div>
+  </nav>
+
+  <!-- Floating Fixed Bottom Navigation Dock (Pill bar that appears on scroll) -->
+  <nav class="floating-bottom-bar" id="floatingBottomBar" aria-label="Floating Navigation Bar">
+    <div class="floating-bar-pill">
+      <a href="#about" class="floating-link" data-section="about">About</a>
+      <a href="#skills" class="floating-link" data-section="skills">Skills</a>
+      <a href="#experience" class="floating-link active" data-section="experience">Experience</a>
+      <a href="#projects" class="floating-link" data-section="projects">Projects</a>
+      <a href="#achievements" class="floating-link" data-section="achievements">Achievements</a>
+      <a href="#contact" class="floating-link" data-section="contact">Contact</a>
     </div>
   </nav>
 
@@ -674,38 +685,352 @@
       <img class="cloud" src="https://wsrv.nl/?url=https%3A%2F%2Feikxrpaakhhmpgtjrlhq.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fprojeect%2520images%2Fpng%2520cloud.png&output=webp&q=80" alt="" loading="lazy" onerror="this.src='https://eikxrpaakhhmpgtjrlhq.supabase.co/storage/v1/object/public/projeect%20images/png%20cloud.png'">
 
       <div class="projects-container">
-        <!-- HEADER & FILTERS -->
-        <div class="section-header">
+        <!-- HEADER -->
+        <div class="section-header projects-header-sleek">
           <div class="section-title-wrap">
             <div class="section-number">04</div>
             <h2 class="section-title">Projects</h2>
             <p class="section-subtitle">
-              A collection of my work across web applications and hardware systems.
+              Engineered systems, hardware telemetry architectures, and production showcases.
             </p>
-          </div>
-
-          <!-- FILTERS -->
-          <div class="filters">
-            <button class="filter active" data-filter="all">All</button>
-            <button class="filter" data-filter="web"><i data-lucide="globe"></i> Web Apps</button>
-            <button class="filter" data-filter="hardware"><i data-lucide="cpu"></i> Hardware</button>
-            <button class="filter" data-filter="tool"><i data-lucide="wrench"></i> Tools</button>
           </div>
         </div>
 
-        <!-- PROJECTS GRID -->
-        <div class="project-grid" id="projectGrid"></div>
+        <!-- SCREENS SHOWCASE FLOW -->
+        <div class="screens-showcase-flow" id="projectShowcaseFlow">
 
-        <div class="no-results" id="noResults">
-          No projects in this category.
+          <!-- =======================================================
+               STAGE 1: Big Landscape Screen (Equal to both row height)
+               Title & 2-line desc above, Tech & tools on right
+          ======================================================== -->
+          <div class="showcase-stage stage-landscape-section" id="stageLandscape1">
+            <div class="showcase-header">
+              <div class="showcase-meta">
+                <span class="showcase-badge">DISPLAY 01 // LANDSCAPE</span>
+              </div>
+              <h3 class="showcase-title" id="projTitle0">Real-Time System Telemetry &amp; Process Monitor</h3>
+              <p class="showcase-desc" id="projDesc0">
+                A high-throughput telemetry engine with anomaly detection algorithms for active CPU, memory, and thread tracking.
+                Engineered for real-time diagnostic visibility with sub-second polling loops and low system overhead.
+              </p>
+            </div>
+
+            <div class="showcase-split">
+              <!-- Big Landscape Screen (Left) -->
+              <div class="showcase-screen showcase-screen--landscape">
+                <div class="screen-frame">
+                  <div class="screen-status-bar">
+                    <div class="screen-status-left">
+                      <div class="screen-dots">
+                        <span class="screen-dot active"></span>
+                        <span class="screen-dot"></span>
+                        <span class="screen-dot"></span>
+                      </div>
+                      <span class="screen-label">DISPLAY 01 · 16:9 HD</span>
+                    </div>
+                    <div class="screen-status-right">
+                      <button type="button" class="screen-audio-toggle" title="Toggle audio" aria-label="Toggle audio">
+                        <i data-lucide="volume-x"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="screen-media-container">
+                    <video class="screen-video" autoplay loop muted playsinline preload="auto" id="videoScreen0" poster="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" src="assets/videos/demo-telemetry.mp4">
+                      <source src="assets/videos/demo-telemetry.mp4" type="video/mp4">
+                      <source src="https://raw.githubusercontent.com/bower-media-samples/big-buck-bunny-480p-30s/master/video.mp4" type="video/mp4">
+                    </video>
+                    <div class="screen-standby is-hidden" id="standby0">
+                      <div class="standby-center">
+                        <i data-lucide="activity" class="standby-icon"></i>
+                        <span class="standby-signal">DISPLAY 01 // TELEMETRY STREAM</span>
+                        <span class="standby-caption">Real-Time Process Monitoring &bull; Demo Running</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Skills & Tech Used (Right) -->
+              <div class="showcase-side-info showcase-side-info--right">
+                <div class="side-info-block">
+                  <span class="side-info-heading">TECH STACK &amp; TOOLS</span>
+                  <div class="tech-tags-sleek" id="projTech0">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Psutil API</span>
+                    <span class="tech-tag">Tkinter</span>
+                    <span class="tech-tag">Matplotlib</span>
+                    <span class="tech-tag">Multithreading</span>
+                    <span class="tech-tag">Linux Syscalls</span>
+                  </div>
+                </div>
+                <div class="side-info-block">
+                  <span class="side-info-heading">SYSTEM CAPABILITIES</span>
+                  <div class="highlights-list-sleek">
+                    <div class="highlight-item">Real-Time Anomaly Detection</div>
+                    <div class="highlight-item">Sub-Second Diagnostic Polling</div>
+                    <div class="highlight-item">Low CPU Profiling Footprint</div>
+                  </div>
+                </div>
+                <div class="side-info-block side-info-links">
+                  <a href="https://github.com/the-insane-iconic" target="_blank" rel="noopener noreferrer" class="screen-repo-link" id="projGithub0">
+                    <i data-lucide="github"></i>
+                    <span>View Source Code</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- =======================================================
+               STAGE 2: 2 Side-by-Side Vertical Screens
+               Symmetrical: Screen 1 on Left, Text/Tech on Right |
+                            Text/Tech on Left, Screen 2 on Right
+          ======================================================== -->
+          <div class="showcase-stage stage-vertical-section" id="stageVerticalPair">
+            <div class="stage-vertical-pair">
+
+              <!-- Left Unit: Screen on Left, Text/Tech on its Right -->
+              <div class="vertical-display-unit vertical-unit--left">
+                <!-- Vertical Screen 1 -->
+                <div class="showcase-screen showcase-screen--vertical">
+                  <div class="screen-frame">
+                    <div class="screen-status-bar">
+                      <div class="screen-status-left">
+                        <div class="screen-dots">
+                          <span class="screen-dot active"></span>
+                          <span class="screen-dot"></span>
+                        </div>
+                        <span class="screen-label">DISPLAY 02 · 9:16</span>
+                      </div>
+                      <div class="screen-status-right">
+                        <button type="button" class="screen-audio-toggle" title="Toggle audio" aria-label="Toggle audio">
+                          <i data-lucide="volume-x"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="screen-media-container">
+                      <video class="screen-video" autoplay loop muted playsinline preload="auto" id="videoScreen1" poster="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" src="assets/videos/demo-mobile-1.mp4">
+                        <source src="assets/videos/demo-mobile-1.mp4" type="video/mp4">
+                        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+                      </video>
+                      <div class="screen-standby is-hidden" id="standby1">
+                        <div class="standby-center">
+                          <i data-lucide="bot" class="standby-icon"></i>
+                          <span class="standby-signal">DISPLAY 02 // AI BOT STREAM</span>
+                          <span class="standby-caption">Daily Challenge Bot &bull; Demo Running</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Info on Right of Screen 1 -->
+                <div class="vertical-info-side vertical-info--right">
+                  <div class="showcase-meta">
+                    <span class="showcase-badge">DISPLAY 02 // PORTRAIT</span>
+                  </div>
+                  <h4 class="vertical-title" id="projTitle1">Daily Challenge Bot — Adaptive LLM Engine</h4>
+                  <p class="vertical-desc" id="projDesc1">
+                    Interactive AI tutoring application generating adaptive problem sets across software engineering domains.
+                    Dynamically optimizes prompt graphs and difficulty curves based on user mastery trajectory.
+                  </p>
+
+                  <div class="side-info-block">
+                    <span class="side-info-heading">TECH &amp; TOOLS</span>
+                    <div class="tech-tags-sleek" id="projTech1">
+                      <span class="tech-tag">React Native</span>
+                      <span class="tech-tag">TypeScript</span>
+                      <span class="tech-tag">MongoDB</span>
+                      <span class="tech-tag">LangChain</span>
+                      <span class="tech-tag">OpenAI API</span>
+                    </div>
+                  </div>
+
+                  <div class="side-info-block side-info-links">
+                    <a href="https://github.com/the-insane-iconic" target="_blank" rel="noopener noreferrer" class="screen-repo-link" id="projGithub1">
+                      <i data-lucide="github"></i>
+                      <span>View Source Code</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Unit: Text/Tech on Left, Screen on its Right -->
+              <div class="vertical-display-unit vertical-unit--right">
+                <!-- Info on Left of Screen 2 -->
+                <div class="vertical-info-side vertical-info--left">
+                  <div class="showcase-meta">
+                    <span class="showcase-badge">DISPLAY 03 // PORTRAIT</span>
+                  </div>
+                  <h4 class="vertical-title" id="projTitle2">NoteSync — Encrypted Mobile Workspace</h4>
+                  <p class="vertical-desc" id="projDesc2">
+                    Cross-platform offline-first mobile workspace secured with client-side AES-256 encryption.
+                    Synchronizes encrypted state across client nodes with zero-knowledge data resolution.
+                  </p>
+
+                  <div class="side-info-block">
+                    <span class="side-info-heading">TECH &amp; TOOLS</span>
+                    <div class="tech-tags-sleek" id="projTech2">
+                      <span class="tech-tag">Next.js / PWA</span>
+                      <span class="tech-tag">TypeScript</span>
+                      <span class="tech-tag">Web Crypto API</span>
+                      <span class="tech-tag">Firebase</span>
+                      <span class="tech-tag">Tailwind CSS</span>
+                    </div>
+                  </div>
+
+                  <div class="side-info-block side-info-links">
+                    <a href="https://github.com/the-insane-iconic" target="_blank" rel="noopener noreferrer" class="screen-repo-link" id="projGithub2">
+                      <i data-lucide="github"></i>
+                      <span>View Source Code</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Vertical Screen 2 (Right) -->
+                <div class="showcase-screen showcase-screen--vertical">
+                  <div class="screen-frame">
+                    <div class="screen-status-bar">
+                      <div class="screen-status-left">
+                        <div class="screen-dots">
+                          <span class="screen-dot active"></span>
+                          <span class="screen-dot"></span>
+                        </div>
+                        <span class="screen-label">DISPLAY 03 · 9:16</span>
+                      </div>
+                      <div class="screen-status-right">
+                        <button type="button" class="screen-audio-toggle" title="Toggle audio" aria-label="Toggle audio">
+                          <i data-lucide="volume-x"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="screen-media-container">
+                      <video class="screen-video" autoplay loop muted playsinline preload="auto" id="videoScreen2" poster="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80" src="assets/videos/demo-mobile-2.mp4">
+                        <source src="assets/videos/demo-mobile-2.mp4" type="video/mp4">
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                      </video>
+                      <div class="screen-standby is-hidden" id="standby2">
+                        <div class="standby-center">
+                          <i data-lucide="shield-check" class="standby-icon"></i>
+                          <span class="standby-signal">DISPLAY 03 // MOBILE PWA</span>
+                          <span class="standby-caption">NoteSync &bull; Demo Running</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- =======================================================
+               STAGE 3: Second Big Landscape Screen
+               Title & 2-line desc above, Tech & tools on Left, Screen on Right
+          ======================================================== -->
+          <div class="showcase-stage stage-landscape-section" id="stageLandscape2">
+            <div class="showcase-header">
+              <div class="showcase-meta">
+                <span class="showcase-badge">DISPLAY 04 // LANDSCAPE</span>
+              </div>
+              <h3 class="showcase-title" id="projTitle3">Autonomous Mobile Robot Navigation &amp; Obstacle Avoidance</h3>
+              <p class="showcase-desc" id="projDesc3">
+                Self-navigating robotic rover built on microcontroller architecture with custom C++ obstacle avoidance logic.
+                Integrates ultrasonic sensor arrays with low-latency motor drivers for sub-50ms reaction loops.
+              </p>
+            </div>
+
+            <div class="showcase-split showcase-split--reverse">
+              <!-- Skills & Tech on Left -->
+              <div class="showcase-side-info showcase-side-info--left">
+                <div class="side-info-block">
+                  <span class="side-info-heading">TECH &amp; EMBEDDED TOOLS</span>
+                  <div class="tech-tags-sleek" id="projTech3">
+                    <span class="tech-tag">Arduino</span>
+                    <span class="tech-tag">Embedded C++</span>
+                    <span class="tech-tag">Ultrasonic Arrays</span>
+                    <span class="tech-tag">L298N Driver</span>
+                    <span class="tech-tag">FreeRTOS</span>
+                    <span class="tech-tag">PWM Control</span>
+                  </div>
+                </div>
+                <div class="side-info-block">
+                  <span class="side-info-heading">HARDWARE CAPABILITIES</span>
+                  <div class="highlights-list-sleek">
+                    <div class="highlight-item">Sub-50ms Sensor Reaction Loop</div>
+                    <div class="highlight-item">Low-Power Microcontroller Core</div>
+                    <div class="highlight-item">Autonomous Hardware Interrupts</div>
+                  </div>
+                </div>
+                <div class="side-info-block side-info-links">
+                  <a href="https://github.com/the-insane-iconic" target="_blank" rel="noopener noreferrer" class="screen-repo-link" id="projGithub3">
+                    <i data-lucide="github"></i>
+                    <span>View Source Code</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Big Landscape Screen (Right) -->
+              <div class="showcase-screen showcase-screen--landscape">
+                <div class="screen-frame">
+                  <div class="screen-status-bar">
+                    <div class="screen-status-left">
+                      <div class="screen-dots">
+                        <span class="screen-dot active"></span>
+                        <span class="screen-dot"></span>
+                        <span class="screen-dot"></span>
+                      </div>
+                      <span class="screen-label">DISPLAY 04 · 16:9 HD</span>
+                    </div>
+                    <div class="screen-status-right">
+                      <button type="button" class="screen-audio-toggle" title="Toggle audio" aria-label="Toggle audio">
+                        <i data-lucide="volume-x"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="screen-media-container">
+                    <video class="screen-video" autoplay loop muted playsinline preload="auto" id="videoScreen3" poster="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80" src="assets/videos/demo-robotics.mp4">
+                      <source src="assets/videos/demo-robotics.mp4" type="video/mp4">
+                      <source src="https://media.w3.org/2010/05/sintel/trailer.mp4" type="video/mp4">
+                    </video>
+                    <div class="screen-standby is-hidden" id="standby3">
+                      <div class="standby-center">
+                        <i data-lucide="cpu" class="standby-icon"></i>
+                        <span class="standby-signal">DISPLAY 04 // HARDWARE ROBOTICS</span>
+                        <span class="standby-caption">Autonomous Navigation &bull; Demo Running</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Achievements & Certifications -->
-    <section id="achievements" class="section">
+    <!-- =======================================================
+         SECTION 05: ACHIEVEMENTS & CERTIFICATIONS (CYBER SAPPHIRE / ARCTIC AZURE AURA)
+    ======================================================== -->
+    <section id="achievements" class="section achievements-section">
+      <!-- Atmospheric Ambient Glows -->
+      <div class="achievements-ambient-glow glow-cyan"></div>
+      <div class="achievements-ambient-glow glow-azure"></div>
+
       <div class="container fade-in-section is-visible">
-        <h2 class="section-title">05. <span>Achievements &amp; Certifications</span></h2>
+        <div class="section-header achievements-header">
+          <div class="achievements-pill-badge">
+            <i class="fa-solid fa-award"></i>
+            <span>Verified Credentials &amp; Milestones</span>
+          </div>
+          <div class="section-title-wrap">
+            <div class="section-number">05</div>
+            <h2 class="section-title">Achievements &amp; <span class="achievements-title-hl">Certifications</span></h2>
+            <p class="section-subtitle">
+              Demonstrated problem solving, competitive algorithms, open-source projects, and accredited technical credentials.
+            </p>
+          </div>
+        </div>
 
         <div class="stats-grid premium-badges">
           <!-- Populated by render.js -->
@@ -715,7 +1040,7 @@
           <div class="cert-controls fade-in-section is-visible">
             <div class="cert-search">
               <i class="fa-solid fa-magnifying-glass"></i>
-              <input type="text" id="cert-search-input" placeholder="Search certifications...">
+              <input type="text" id="cert-search-input" placeholder="Search certifications by name, issuer, skill...">
             </div>
             <div class="cert-filters" id="cert-filters">
               <!-- Populated by render.js -->
@@ -730,426 +1055,110 @@
     </section>
 
     <!-- =======================================================
-         ACADEMIC JOURNEY & EDUCATION (HORIZONTAL SNAKE PATH)
+         LET'S CONNECT SECTION (CINEMATIC DISPLAY & TACTILE DOCK)
     ======================================================== -->
-    <section id="education" class="section education-journey-section">
-      <!-- Sticky 100vh Viewport (Pinned horizontally while scrolling) -->
-      <div class="journey-pin-wrapper">
-        <!-- Atmospheric Ambient Glows & Stars -->
-        <div class="decor star star-1">✦</div>
-        <div class="decor star star-2">✦</div>
-        <div class="decor star star-3">✦</div>
-        <div class="journey-ambient-glow glow-left"></div>
-        <div class="journey-ambient-glow glow-center"></div>
-        <div class="journey-ambient-glow glow-right"></div>
+    <section id="contact" class="section cinematic-connect-section">
+      <!-- Atmospheric Ambient Glows & Vignette -->
+      <div class="connect-backdrop-glow glow-amber"></div>
+      <div class="connect-backdrop-glow glow-violet"></div>
+      <div class="connect-backdrop-overlay"></div>
 
-        <div class="container journey-header-container fade-in-section is-visible">
-          <div class="journey-badge-wrap">
-            <span class="journey-badge"><i class="fa-solid fa-route"></i> Educational Timeline &amp; Milestones</span>
-          </div>
-          <div class="journey-title-row">
-            <div>
-              <h2 class="section-title">06. <span>Academic Journey</span></h2>
-              <p class="journey-subtitle">
-                From foundational schooling in Prayagraj to engineering intelligent AI systems at university — and beyond.
-              </p>
-            </div>
-            <!-- Horizontal Navigation Controls -->
-            <div class="journey-nav-controls" aria-label="Journey timeline navigation">
-              <button class="journey-nav-btn" id="journeyPrevBtn" title="Scroll Left" aria-label="Scroll Left">
-                <i class="fa-solid fa-chevron-left"></i>
-              </button>
-              <span class="journey-scroll-indicator"><i class="fa-solid fa-arrows-left-right"></i> Scroll down or Drag</span>
-              <button class="journey-nav-btn" id="journeyNextBtn" title="Scroll Right" aria-label="Scroll Right">
-                <i class="fa-solid fa-chevron-right"></i>
-              </button>
-            </div>
-          </div>
+      <div class="connect-inner-container">
+        <!-- Live Availability Status Pill -->
+        <div class="connect-status-pill">
+          <span class="status-pulse-dot"></span>
+          <span>Available for SDE Roles &amp; High-Impact Systems</span>
         </div>
 
-        <!-- Snake Runway Container (flows to the right screen edge) -->
-        <div class="journey-runway-container" id="journeyRunway">
-          <div class="journey-snake-track" id="journeySnakeTrack">
-            
-            <!-- Continuous SVG Snake Spine (Compact 360-fit) -->
-            <svg class="journey-snake-svg" viewBox="0 0 2400 360" fill="none" preserveAspectRatio="none">
-              <defs>
-                <linearGradient id="snakeNeonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#6366f1" />
-                  <stop offset="20%" stop-color="#8b5cf6" />
-                  <stop offset="45%" stop-color="#ec4899" />
-                  <stop offset="70%" stop-color="#3b82f6" />
-                  <stop offset="100%" stop-color="#06b6d4" />
-                </linearGradient>
-                <linearGradient id="snakeAmbientGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="rgba(99, 102, 241, 0.45)" />
-                  <stop offset="50%" stop-color="rgba(236, 72, 153, 0.45)" />
-                  <stop offset="100%" stop-color="rgba(6, 182, 212, 0.6)" />
-                </linearGradient>
-                <filter id="snakeNeonFilter" x="-10%" y="-30%" width="120%" height="160%">
-                  <feGaussianBlur stdDeviation="5" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-              </defs>
-              <!-- Outer Glow Conduit -->
-              <path class="snake-path-bg" d="M 0,180 C 180,95 320,95 500,180 C 680,265 820,265 1000,180 C 1180,95 1340,95 1520,180 C 1700,265 1860,265 2040,180 L 2400,180" stroke="url(#snakeAmbientGlow)" stroke-width="10" stroke-linecap="round" />
-              <!-- Main Glowing Vector Tube -->
-              <path class="snake-path-main" d="M 0,180 C 180,95 320,95 500,180 C 680,265 820,265 1000,180 C 1180,95 1340,95 1520,180 C 1700,265 1860,265 2040,180 L 2400,180" stroke="url(#snakeNeonGrad)" stroke-width="3.5" stroke-linecap="round" filter="url(#snakeNeonFilter)" />
-              <!-- Animated Flowing Photons -->
-              <path class="snake-path-pulse" d="M 0,180 C 180,95 320,95 500,180 C 680,265 820,265 1000,180 C 1180,95 1340,95 1520,180 C 1700,265 1860,265 2040,180 L 2400,180" stroke="#ffffff" stroke-width="2" stroke-dasharray="12 24" stroke-linecap="round" />
-            </svg>
+        <!-- Cursive Eyebrow -->
+        <p class="connect-script-eyebrow">got an idea?</p>
 
-            <!-- 01. CLASS 10TH (Top Wave) -->
-            <div class="snake-step step-top" style="--step-order: 1;">
-              <div class="step-card education-card-snake">
-                <div class="step-badge-top"><i class="fa-solid fa-school"></i> High School Milestone</div>
-                <div class="step-title">Class 10th</div>
-                <div class="step-school">MPVM Ganga Gurukulam</div>
-                <div class="step-location"><i class="fa-solid fa-location-dot"></i> Prayagraj, Uttar Pradesh</div>
-                <div class="step-score-pill">
-                  <span class="score-label">Result</span>
-                  <span class="score-val">82%</span>
-                </div>
-                <div class="step-footer-text">
-                  <i class="fa-solid fa-circle-check"></i> Secondary School Board
-                </div>
-              </div>
-              <div class="snake-node-connector">
-                <div class="snake-pin">
-                  <div class="pin-ring"></div>
-                  <div class="pin-core"></div>
-                </div>
-                <div class="node-year-label">Class 10</div>
-              </div>
-            </div>
+        <!-- Monumental Stacked Display Headline -->
+        <h2 class="cinematic-headline">
+          <span class="headline-line">LET'S BUILD</span>
+          <span class="headline-line">SOMETHING GREAT</span>
+        </h2>
 
-            <!-- 2 YEARS TIMELINE GAP CONNECTOR -->
-            <div class="snake-timeline-gap" style="--step-order: 2;">
-              <div class="timeline-span-badge">
-                <div class="timeline-span-icon"><i class="fa-solid fa-hourglass-half"></i></div>
-                <div class="timeline-span-info">
-                  <span class="span-duration">2 Years Timeline</span>
-                  <span class="span-desc">Growth, Prep &amp; Transition</span>
-                </div>
-              </div>
-              <div class="timeline-span-track">
-                <span class="track-dot"></span>
-                <span class="track-dot pulse"></span>
-                <span class="track-dot"></span>
-              </div>
-            </div>
+        <!-- Conversational Subtext -->
+        <p class="cinematic-subtext">
+          I'm open to SDE roles, AI/ML engineering, freelance architectures, and good conversations about intelligent systems, LLMs, or space. Email is the fastest way to reach me.
+        </p>
 
-            <!-- 02. CLASS 12TH (Bottom Wave) -->
-            <div class="snake-step step-bottom" style="--step-order: 3;">
-              <div class="snake-node-connector">
-                <div class="node-year-label">Class 12</div>
-                <div class="snake-pin">
-                  <div class="pin-ring"></div>
-                  <div class="pin-core"></div>
-                </div>
-              </div>
-              <div class="step-card education-card-snake">
-                <div class="step-badge-top"><i class="fa-solid fa-atom"></i> Senior Secondary (PCM)</div>
-                <div class="step-title">Class 12th</div>
-                <div class="step-school">MPVM Ganga Gurukulam</div>
-                <div class="step-location"><i class="fa-solid fa-location-dot"></i> Prayagraj, Uttar Pradesh</div>
-                <div class="step-score-pill">
-                  <span class="score-label">Result</span>
-                  <span class="score-val">76%</span>
-                </div>
-                <div class="step-footer-text">
-                  <i class="fa-solid fa-clock-rotate-left"></i> 2 Years Timeline from Class 10
-                </div>
-              </div>
-            </div>
-
-            <!-- 03. DUMMY CARD 1 (Top Wave - Editable) -->
-            <div class="snake-step step-top step-dummy" style="--step-order: 4;">
-              <div class="step-card education-card-snake card-dummy">
-                <div class="step-badge-top dummy-badge"><i class="fa-solid fa-pen-to-square"></i> Editable Milestone</div>
-                <div class="step-title">Competitive Prep &amp; Coding</div>
-                <div class="step-school">Entrance Exams &amp; Self-Taught Dev</div>
-                <div class="step-location"><i class="fa-solid fa-laptop-code"></i> Foundations &amp; Problem Solving</div>
-                <div class="step-score-pill dummy-pill">
-                  <span class="score-label">Phase</span>
-                  <span class="score-val">Milestone 03</span>
-                </div>
-                <div class="step-footer-text dummy-hint">
-                  <i class="fa-solid fa-circle-info"></i> Replace with coaching, rank, or early projects
-                </div>
-              </div>
-              <div class="snake-node-connector">
-                <div class="snake-pin dummy-pin">
-                  <div class="pin-ring"></div>
-                  <div class="pin-core"></div>
-                </div>
-                <div class="node-year-label">Foundation</div>
-              </div>
-            </div>
-
-            <!-- 04. COLLEGE CARD (CENTER - Prominent & Featured) -->
-            <div class="snake-step step-featured" style="--step-order: 5;">
-              <div class="step-card education-card-snake card-featured">
-                <div class="featured-glow-aura"></div>
-                <div class="step-badge-top featured-badge">
-                  <i class="fa-solid fa-crown"></i> Undergrad Degree · Core Focus
-                </div>
-                <div class="step-title">B.Tech — Computer Science</div>
-                <div class="step-school">Lovely Professional University (LPU)</div>
-                <div class="step-location"><i class="fa-solid fa-location-dot"></i> Phagwara, Punjab, India</div>
-                
-                <div class="featured-stats-row">
-                  <div class="step-score-pill featured-pill">
-                    <span class="score-label">CGPA</span>
-                    <span class="score-val">7.0+</span>
-                  </div>
-                  <div class="featured-year-pill">
-                    <i class="fa-regular fa-calendar"></i> 2022 — 2026
-                  </div>
-                </div>
-
-                <div class="step-tags-wrap">
-                  <span class="step-tag">AI &amp; Machine Learning</span>
-                  <span class="step-tag">Software Architecture</span>
-                  <span class="step-tag">Deep Learning</span>
-                </div>
-                <div class="step-footer-text featured-status">
-                  <span class="pulse-indicator"></span> Active University Engineering Scholar
-                </div>
-              </div>
-              <div class="snake-node-connector">
-                <div class="snake-pin pin-featured">
-                  <div class="pin-ring pulse-ring"></div>
-                  <div class="pin-core"></div>
-                </div>
-                <div class="node-year-label featured-label">2022 — 2026</div>
-              </div>
-            </div>
-
-            <!-- 05. DUMMY CARD 2 (Bottom Wave - Editable) -->
-            <div class="snake-step step-bottom step-dummy" style="--step-order: 6;">
-              <div class="snake-node-connector">
-                <div class="node-year-label">Specialization</div>
-                <div class="snake-pin dummy-pin">
-                  <div class="pin-ring"></div>
-                  <div class="pin-core"></div>
-                </div>
-              </div>
-              <div class="step-card education-card-snake card-dummy">
-                <div class="step-badge-top dummy-badge"><i class="fa-solid fa-pen-to-square"></i> Editable Milestone</div>
-                <div class="step-title">Specialization / Internship</div>
-                <div class="step-school">Industry R&amp;D / Enterprise Labs</div>
-                <div class="step-location"><i class="fa-solid fa-microchip"></i> System Design &amp; AI Deployment</div>
-                <div class="step-score-pill dummy-pill">
-                  <span class="score-label">Phase</span>
-                  <span class="score-val">Milestone 05</span>
-                </div>
-                <div class="step-footer-text dummy-hint">
-                  <i class="fa-solid fa-circle-info"></i> Replace with your internship, paper, or venture
-                </div>
-              </div>
-            </div>
-
-            <!-- 06. HORIZON CONTINUATION (Shoots to & past right edge of screen) -->
-            <div class="snake-step step-continuation" style="--step-order: 7;">
-              <div class="step-card education-card-snake card-continuation">
-                <div class="continuation-signal">
-                  <span class="signal-ping"></span>
-                  <span class="signal-dot"></span>
-                  <span class="signal-text">Infinite Trajectory</span>
-                </div>
-                <div class="continuation-title">The Journey Continues...</div>
-                <p class="continuation-desc">
-                  Engineering next-generation multimodal systems, autonomous AI agents, and production-grade architectures.
-                </p>
-                <div class="continuation-track-beam">
-                  <span class="beam-glow"></span>
-                  <span class="beam-arrow">✦ Next Frontier &nbsp;<i class="fa-solid fa-arrow-right-long"></i></span>
-                </div>
-              </div>
-              <!-- Tail line heading through and off screen right margin -->
-              <div class="snake-infinite-tail">
-                <div class="tail-line"></div>
-                <div class="tail-pulse"></div>
-                <div class="tail-beacon" title="Journey Continues to Infinity"><i class="fa-solid fa-infinity"></i></div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =======================================================
-         CONTACT SECTION (HARMONIZED GLASSMORPHISM)
-    ======================================================== -->
-    <section id="contact" class="section contact-section">
-      <!-- Decorative Atmospheric Ambient Elements -->
-      <div class="decor star star-1">✦</div>
-      <div class="decor star star-2">✦</div>
-      <div class="decor star star-3">✦</div>
-      <div class="contact-ambient-glow glow-1"></div>
-      <div class="contact-ambient-glow glow-2"></div>
-      <div class="contact-ambient-glow glow-3"></div>
-
-      <div class="contact-container">
-        <!-- HEADER -->
-        <div class="contact-header">
-          <div class="badge contact-badge">
-            🤝 Let's Collaborate
-            <div class="dot"></div>
+        <!-- Interactive Action Row -->
+        <div class="connect-action-row">
+          <!-- Email Pill with Click-to-Copy -->
+          <div class="contact-email-pill" id="contactEmailPill" role="button" tabindex="0" title="Click to copy email address">
+            <span class="email-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="3"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </span>
+            <span class="email-address-text" id="contactEmailText">anupamyadav6477@gmail.com</span>
+            <button type="button" class="email-copy-btn" id="copyEmailBtn" aria-label="Copy email address" title="Copy email address">
+              <svg class="copy-svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+              <svg class="check-svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span class="copy-tooltip" id="copyTooltip">Copied!</span>
+            </button>
           </div>
 
-          <h2 class="contact-main-title">
-            Let's <span>Connect</span>
-          </h2>
-
-          <p class="contact-subtitle">
-            I'm always open to discussing new projects, creative ideas, AI/ML opportunities, or collaborations.
-          </p>
+          <!-- Secondary Action: Start a project -->
+          <a href="mailto:anupamyadav6477@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20Let's%20Build%20Something%20Great" class="contact-action-btn" id="startProjectBtn">
+            <span>Start a project</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
 
-        <div class="contact-wrapper">
-          <!-- LEFT: Platform Connect Cards -->
-          <div class="connect-box glass">
-            <div class="box-head">
-              <h3>Let's Connect 👋</h3>
-              <p>Find me on these platforms or reach out directly.</p>
+        <!-- 3D Tactile Glass App-Icon Dock -->
+        <div class="social-dock" aria-label="Social and Developer Profiles">
+          <!-- GitHub -->
+          <a href="https://github.com/the-insane-iconic" target="_blank" rel="noopener noreferrer" class="dock-item" id="dock-github" title="GitHub">
+            <div class="dock-tile">
+              <div class="tile-specular"></div>
+              <svg class="tile-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+              </svg>
             </div>
+            <span class="dock-label">GitHub</span>
+          </a>
 
-            <div class="contact-grid">
-              <a href="mailto:anupamyadav6477@gmail.com" class="contact-card" id="contact-card-email">
-                <div class="left">
-                  <div class="icon">✉</div>
-                  <div class="card-info">
-                    <h4>Email</h4>
-                    <span class="card-val" id="contact-val-email">anupamyadav6477@gmail.com</span>
-                  </div>
-                </div>
-                <div class="arrow">→</div>
-              </a>
-
-              <a href="tel:+918707726019" class="contact-card" id="contact-card-phone">
-                <div class="left">
-                  <div class="icon">📞</div>
-                  <div class="card-info">
-                    <h4>Phone</h4>
-                    <span class="card-val" id="contact-val-phone">+91 8707726019</span>
-                  </div>
-                </div>
-                <div class="arrow">→</div>
-              </a>
-
-              <a href="https://www.linkedin.com/in/ansh-ydv" target="_blank" rel="noopener noreferrer" class="contact-card" id="contact-card-linkedin">
-                <div class="left">
-                  <div class="icon">in</div>
-                  <div class="card-info">
-                    <h4>LinkedIn</h4>
-                    <span class="card-val" id="contact-val-linkedin">in/ansh-ydv</span>
-                  </div>
-                </div>
-                <div class="arrow">→</div>
-              </a>
-
-              <a href="https://github.com/the-insane-iconic" target="_blank" rel="noopener noreferrer" class="contact-card" id="contact-card-github">
-                <div class="left">
-                  <div class="icon">⌘</div>
-                  <div class="card-info">
-                    <h4>GitHub</h4>
-                    <span class="card-val" id="contact-val-github">the-insane-iconic</span>
-                  </div>
-                </div>
-                <div class="arrow">→</div>
-              </a>
-
-              <a href="https://leetcode.com/u/ZSiFPFw1Gd/" target="_blank" rel="noopener noreferrer" class="contact-card" id="contact-card-leetcode">
-                <div class="left">
-                  <div class="icon">&lt;/&gt;</div>
-                  <div class="card-info">
-                    <h4>LeetCode</h4>
-                    <span class="card-val" id="contact-val-leetcode">u/ZSiFPFw1Gd</span>
-                  </div>
-                </div>
-                <div class="arrow">→</div>
-              </a>
-
-              <a href="#" target="_blank" rel="noopener noreferrer" class="contact-card" id="contact-card-resume">
-                <div class="left">
-                  <div class="icon">📄</div>
-                  <div class="card-info">
-                    <h4>Resume</h4>
-                    <span class="card-val" id="contact-val-resume">View Resume</span>
-                  </div>
-                </div>
-                <div class="arrow">→</div>
-              </a>
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/ansh-ydv" target="_blank" rel="noopener noreferrer" class="dock-item" id="dock-linkedin" title="LinkedIn">
+            <div class="dock-tile">
+              <div class="tile-specular"></div>
+              <svg class="tile-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.6h-2.8v-8.6m1.4-4.8c.95 0 1.72.77 1.72 1.72s-.77 1.72-1.72 1.72-1.72-.77-1.72-1.72.77-1.72 1.72-1.72z"></path>
+              </svg>
             </div>
-          </div>
+            <span class="dock-label">LinkedIn</span>
+          </a>
 
-          <!-- RIGHT: Interactive Contact Form -->
-          <div class="form-box glass">
-            <div class="box-head">
-              <h3>Send a Message ✈</h3>
-              <p>Fill out the form below and I'll get back to you soon.</p>
+          <!-- X -->
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="dock-item" id="dock-x" title="X">
+            <div class="dock-tile">
+              <div class="tile-specular"></div>
+              <svg class="tile-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+              </svg>
             </div>
+            <span class="dock-label">X</span>
+          </a>
 
-            <form class="contact-form" id="contact-form">
-              <div class="form-grid">
-                <div class="input-box">
-                  <input type="text" name="name" id="form-name" placeholder="Your Name" required autocomplete="name">
-                </div>
-                <div class="input-box">
-                  <input type="email" name="email" id="form-email" placeholder="Your Email" required autocomplete="email">
-                </div>
-              </div>
-
-              <div class="input-box full">
-                <input type="text" name="subject" id="form-subject" placeholder="Subject (e.g. Collaboration Opportunity)">
-              </div>
-
-              <div class="input-box full">
-                <textarea name="message" id="form-message" placeholder="Hello Anupam..." required></textarea>
-              </div>
-
-              <button type="submit" class="contact-submit-btn" id="contact-submit-btn">
-                <span>Send Message</span> ✈
-              </button>
-
-              <div class="secure">
-                🔒 Your message will open in your email client for privacy.
-              </div>
-            </form>
-          </div>
-        </div>
-
-        <!-- BOTTOM: Value Proposition / Feature Bar -->
-        <div class="features glass">
-          <div class="feature">
-            <div class="feature-icon">🧠</div>
-            <div>
-              <h4>AI & ML Solutions</h4>
-              <p>Building intelligent models and data-driven solutions.</p>
+          <!-- LeetCode -->
+          <a href="https://leetcode.com/u/ZSiFPFw1Gd/" target="_blank" rel="noopener noreferrer" class="dock-item" id="dock-leetcode" title="LeetCode">
+            <div class="dock-tile">
+              <div class="tile-specular"></div>
+              <svg class="tile-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.264a1.365 1.365 0 0 0-.414.975 1.35 1.35 0 0 0 .414.966l5.406 5.826a1.37 1.37 0 0 0 1.944 0 1.37 1.37 0 0 0 0-1.944l-4.435-4.848 4.435-4.848A1.37 1.37 0 0 0 13.483 0zm4.5 9.75a1.37 1.37 0 0 0-.97 2.34l2.12 2.12H8.38a1.37 1.37 0 0 0 0 2.74h10.753l-2.12 2.12a1.37 1.37 0 1 0 1.94 1.94l4.47-4.47a1.37 1.37 0 0 0 0-1.94l-4.47-4.47a1.37 1.37 0 0 0-.97-.44zM7.116 15.795a1.37 1.37 0 0 0-.966.405l-5.712 5.712a1.37 1.37 0 0 0 0 1.944 1.37 1.37 0 0 0 1.944 0l5.712-5.712a1.37 1.37 0 0 0-.978-2.349z"></path>
+              </svg>
             </div>
-          </div>
-
-          <div class="feature">
-            <div class="feature-icon">📊</div>
-            <div>
-              <h4>Data-Driven Approach</h4>
-              <p>Turning complex data into actionable insights.</p>
-            </div>
-          </div>
-
-          <div class="feature">
-            <div class="feature-icon">💡</div>
-            <div>
-              <h4>Innovation Focused</h4>
-              <p>Always exploring new techniques and technologies.</p>
-            </div>
-          </div>
+            <span class="dock-label">LeetCode</span>
+          </a>
         </div>
       </div>
     </section>
@@ -1242,7 +1251,7 @@
     </div>
   </div>
 
-  <!-- Profile Photo Zoom & Admin Access Modal -->
+  <!-- Profile Photo Zoom Modal -->
   <div id="profile-zoom-modal" class="modal hidden">
     <div class="modal-overlay" id="profile-zoom-overlay"></div>
     <div class="modal-content profile-zoom-card fade-in">
@@ -1268,11 +1277,6 @@
           </div>
 
           <div class="profile-zoom-actions">
-            <button class="btn btn-primary profile-admin-login-btn" id="profile-zoom-admin-btn" title="Log in to Admin">
-              <i class="fa-solid fa-shield-halved"></i>
-              <span>Log in to Admin</span>
-              <i class="fa-solid fa-arrow-right" style="font-size:0.8rem; margin-left:auto;"></i>
-            </button>
             <a href="https://eikxrpaakhhmpgtjrlhq.supabase.co/storage/v1/object/public/projeect%20images/Anupam%20Yadav%20CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-glass profile-resume-btn" id="profile-zoom-resume-btn" title="View Resume">
               <i class="fa-regular fa-file-lines"></i>
               <span>View / Download Resume</span>
@@ -1280,45 +1284,6 @@
           </div>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- Admin Access Verification Modal -->
-  <div id="admin-auth-modal" class="modal hidden">
-    <div class="modal-overlay" id="admin-auth-overlay"></div>
-    <div class="modal-content auth-modal-box fade-in">
-      <button class="modal-close" id="admin-auth-close" title="Close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
-      <div class="auth-modal-header">
-        <div class="auth-icon-badge">
-          <i class="fa-solid fa-lock"></i>
-        </div>
-        <h3>Control Room Access</h3>
-        <p>Enter administrator credentials to open Site Editor</p>
-      </div>
-      <form id="admin-auth-form" class="auth-modal-form" onsubmit="return false;">
-        <div class="auth-form-group">
-          <label for="admin-auth-user">Username</label>
-          <div class="auth-input-wrap">
-            <i class="fa-regular fa-user"></i>
-            <input type="text" id="admin-auth-user" placeholder="Username" autocomplete="username" required>
-          </div>
-        </div>
-        <div class="auth-form-group">
-          <label for="admin-auth-pass">Password</label>
-          <div class="auth-input-wrap">
-            <i class="fa-solid fa-key"></i>
-            <input type="password" id="admin-auth-pass" placeholder="Password" autocomplete="current-password" required>
-          </div>
-        </div>
-        <div id="admin-auth-error" class="auth-error-msg" style="display:none;">
-          <i class="fa-solid fa-circle-exclamation"></i>
-          <span>Invalid username or password</span>
-        </div>
-        <button type="submit" id="admin-auth-submit" class="btn btn-primary btn-auth-submit">
-          <span>Enter Control Room</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </button>
-      </form>
     </div>
   </div>
 
