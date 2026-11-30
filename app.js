@@ -110,6 +110,7 @@ window.initApp = function () {
     document.documentElement.setAttribute('data-theme', 'light');
   }
 
+
   if (themeBtn && !themeBtn._themeBound) {
     themeBtn._themeBound = true;
     themeBtn.addEventListener('click', (e) => {
@@ -327,7 +328,7 @@ window.initApp = function () {
   window._typeTimeout = setTimeout(typeEffect, 600);
 
   // Expose restart function so render.js can call it after hero re-render
-  window._restartTyping = function() {
+  window._restartTyping = function () {
     if (window._typeTimeout) {
       clearTimeout(window._typeTimeout);
       window._typeTimeout = null;
