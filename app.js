@@ -64,37 +64,32 @@ window.initApp = function () {
     }
 
     // Active nav link synchronization for both header and floating bar
-    sections.forEach((section) => {
-      const top = section.offsetTop - 140;
-      const bottom = top + section.offsetHeight;
-      const id = section.getAttribute('id');
-      const allLinks = document.querySelectorAll(`.nav-link[href="#${id}"], .floating-link[href="#${id}"]`);
-      if (scrollY >= top && scrollY < bottom) {
-        allLinks.forEach((l) => l.classList.add('active'));
-      } else {
-        allLinks.forEach((l) => l.classList.remove('active'));
-      }
-    });
-  }
+    let currentActiveId = null;
+    const isAtBottom = (window.innerHeight + scrollY) >= (document.documentElement.scrollHeight - 60);
 
-  // Smooth scroll click handler for floating dock links
-  if (floatingBottomBar) {
-    floatingBottomBar.querySelectorAll('.floating-link').forEach((link) => {
-      link.addEventListener('click', (e) => {
-        const href = link.getAttribute('href');
-        if (href && href.startsWith('#')) {
-          e.preventDefault();
-          const target = document.querySelector(href);
-          if (target) {
-            if (lenisInstance) {
-              lenisInstance.scrollTo(target, { offset: -20 });
-            } else {
-              target.scrollIntoView({ behavior: 'smooth' });
-            }
-          }
+    if (isAtBottom) {
+      currentActiveId = 'contact';
+    } else {
+      sections.forEach((section) => {
+        const top = section.offsetTop - 80;
+        const bottom = top + section.offsetHeight;
+        const id = section.getAttribute('id');
+        if (scrollY >= top && scrollY < bottom) {
+          currentActiveId = id;
         }
       });
-    });
+    }
+
+    if (currentActiveId) {
+      document.querySelectorAll('.nav-link, .floating-link').forEach((l) => {
+        const href = l.getAttribute('href');
+        if (href === `#${currentActiveId}`) {
+          l.classList.add('active');
+        } else {
+          l.classList.remove('active');
+        }
+      });
+    }
   }
 
   if (lenisInstance) {
@@ -797,22 +792,29 @@ window.initApp = function () {
     resizeCanvas();
   }
 
-  /* ---------- Smooth scroll for anchor links ---------- */
+  /* ---------- Unified Smooth Navigation Click Handler (Exact Top Coincidence) ---------- */
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    if (link._navBound) return;
+    link._navBound = true;
     link.addEventListener('click', (e) => {
       const href = link.getAttribute('href');
-      if (!href || href === '#') return;
+      if (!href || href === '#' || href.length <= 1) return;
       const target = document.querySelector(href);
       if (target) {
         e.preventDefault();
         if (window.lenis) {
           window.lenis.scrollTo(target, {
-            offset: -80,
-            duration: 1.25,
+            offset: 0,
+            duration: 1.15,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           });
         } else {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const rect = target.getBoundingClientRect();
+          const targetY = rect.top + window.scrollY;
+          window.scrollTo({
+            top: Math.round(targetY),
+            behavior: 'smooth',
+          });
         }
       }
     });
