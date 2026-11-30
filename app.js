@@ -110,14 +110,6 @@ window.initApp = function () {
     document.documentElement.setAttribute('data-theme', 'light');
   }
 
-  // Pre-decode opposite theme image into browser memory immediately (Ultra-fast WebP Edge CDN)
-  try {
-    const lightImg = new Image();
-    lightImg.src = 'https://wsrv.nl/?url=https%3A%2F%2Feikxrpaakhhmpgtjrlhq.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fprojeect%2520images%2Flight%2520gate.png&output=webp&q=82';
-    const darkImg = new Image();
-    darkImg.src = 'https://wsrv.nl/?url=https%3A%2F%2Feikxrpaakhhmpgtjrlhq.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fprojeect%2520images%2Fdarkgate.png&output=webp&q=82';
-  } catch (e) {}
-
   if (themeBtn && !themeBtn._themeBound) {
     themeBtn._themeBound = true;
     themeBtn.addEventListener('click', (e) => {

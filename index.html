@@ -26,9 +26,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <!-- Preload Hero Arch Image with Global WebP Edge CDN (13 KB instead of 1.5 MB) -->
-  <link rel="preload" as="image" href="https://wsrv.nl/?url=https%3A%2F%2Feikxrpaakhhmpgtjrlhq.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fprojeect%2520images%2Fdarkgate.png&output=webp&q=82" fetchpriority="high">
-
   <!-- Stylesheet -->
   <link rel="stylesheet" href="styles.css">
 
@@ -91,17 +88,104 @@
 
     <!-- Hero Section -->
     <section id="hero" class="hero">
-      <!-- Background Art (Dual Theme Editorial Arch) -->
-      <div class="hero-bg-art">
-        <img src="https://wsrv.nl/?url=https%3A%2F%2Feikxrpaakhhmpgtjrlhq.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fprojeect%2520images%2Flight%2520gate.png&output=webp&q=82" alt="Editorial Arch Light Theme" class="hero-img-light" loading="eager" decoding="async" fetchpriority="high" onerror="this.src='https://eikxrpaakhhmpgtjrlhq.supabase.co/storage/v1/object/public/projeect%20images/light%20gate.png'">
-        <img src="https://wsrv.nl/?url=https%3A%2F%2Feikxrpaakhhmpgtjrlhq.supabase.co%2Fstorage%2Fv1%2Fobject%2Fpublic%2Fprojeect%2520images%2Fdarkgate.png&output=webp&q=82" alt="Editorial Arch Dark Theme" class="hero-img-dark" loading="eager" decoding="async" fetchpriority="high" onerror="this.src='https://eikxrpaakhhmpgtjrlhq.supabase.co/storage/v1/object/public/projeect%20images/darkgate.png'">
-        <!-- Floating Glass Card -->
-        <div class="hero-floating-card">
-          <div class="floating-code-icon">&lt;/&gt;</div>
-          <p>Turning ideas into secure and impactful solutions.</p>
+      <!-- Interactive Motion Graphics & Moving Objects Stage -->
+      <div class="hero-visual-stage" id="heroVisualStage" aria-hidden="true">
+        <!-- Interactive Kinetic Neural Canvas -->
+        <canvas id="hero-motion-canvas" class="hero-motion-canvas"></canvas>
+
+        <!-- Ambient Volumetric Lighting Halo -->
+        <div class="hero-ambient-orb hero-ambient-orb-1"></div>
+        <div class="hero-ambient-orb hero-ambient-orb-2"></div>
+
+        <!-- 3D Kinetic Orbital Gyroscope (Moving Objects) -->
+        <div class="kinetic-gyroscope-wrap" id="kineticGyroscope">
+          <div class="gyro-ring gyro-ring-outer">
+            <span class="gyro-satellite sat-1"></span>
+            <span class="gyro-satellite sat-2"></span>
+          </div>
+          <div class="gyro-ring gyro-ring-mid">
+            <span class="gyro-satellite sat-3"></span>
+          </div>
+          <div class="gyro-ring gyro-ring-inner"></div>
+          <div class="gyro-core">
+            <div class="gyro-core-pulse"></div>
+            <i class="fa-solid fa-atom gyro-core-icon"></i>
+          </div>
         </div>
-        <!-- Decorative Dot Grid -->
-        <div class="hero-dot-grid"></div>
+
+        <!-- Floating Multi-Depth Tech Cards & Moving Objects -->
+        <div class="hero-moving-objects" id="heroMovingObjects">
+          <!-- Moving Object 1: Live Neural Telemetry HUD -->
+          <div class="hero-tech-card tech-card-telemetry float-anim-1">
+            <div class="tech-card-header">
+              <span class="tech-live-beacon"></span>
+              <span class="tech-card-label">NEURAL PIPELINE // LIVE</span>
+              <span class="tech-latency-badge"><i class="fa-solid fa-bolt"></i> 7.8ms</span>
+            </div>
+            <div class="tech-card-body">
+              <div class="tech-metric-row">
+                <span class="metric-title">Active Inference</span>
+                <span class="metric-value">TensorRT-LLM</span>
+              </div>
+              <!-- Real-time Equalizer Waveform Bars -->
+              <div class="tech-waveform">
+                <span class="wave-bar wb-1"></span>
+                <span class="wave-bar wb-2"></span>
+                <span class="wave-bar wb-3"></span>
+                <span class="wave-bar wb-4"></span>
+                <span class="wave-bar wb-5"></span>
+                <span class="wave-bar wb-6"></span>
+                <span class="wave-bar wb-7"></span>
+                <span class="wave-bar wb-8"></span>
+                <span class="wave-bar wb-9"></span>
+                <span class="wave-bar wb-10"></span>
+              </div>
+              <div class="tech-stats-grid">
+                <div class="tech-sub-stat">
+                  <span class="sub-label">Throughput</span>
+                  <span class="sub-val">128k tps</span>
+                </div>
+                <div class="tech-sub-stat">
+                  <span class="sub-label">Precision</span>
+                  <span class="sub-val">FP16 CUDA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Moving Object 2: Floating Code Execution Matrix Capsule -->
+          <div class="hero-tech-card tech-card-code float-anim-2">
+            <div class="code-header">
+              <div class="window-dots">
+                <span class="wdot wdot-red"></span>
+                <span class="wdot wdot-yellow"></span>
+                <span class="wdot wdot-green"></span>
+              </div>
+              <span class="code-tab-title">pipeline.config.ts</span>
+              <span class="code-badge">v2.4</span>
+            </div>
+            <div class="code-content">
+              <pre><code><span class="ck-kw">const</span> <span class="ck-var">system</span> = <span class="ck-kw">new</span> <span class="ck-cls">NeuralCluster</span>({
+  <span class="ck-prop">concurrency</span>: <span class="ck-num">1024</span>,
+  <span class="ck-prop">acceleration</span>: <span class="ck-str">"GPU_NATIVE"</span>
+});
+<span class="ck-kw">await</span> <span class="ck-var">system</span>.<span class="ck-fn">optimizeLatency</span>();</code></pre>
+            </div>
+          </div>
+
+          <!-- Moving Object 3: Floating System Capability Badge -->
+          <div class="hero-moving-pill pill-capabilities float-anim-3">
+            <i class="fa-solid fa-microchip pill-icon"></i>
+            <span>Zero-Overhead Architecture</span>
+            <span class="pill-status-dot"></span>
+          </div>
+
+          <!-- Moving Object 4: Distributed AI Badge -->
+          <div class="hero-moving-pill pill-distributed float-anim-4">
+            <i class="fa-solid fa-network-wired pill-icon"></i>
+            <span>Scalable Distributed AI</span>
+          </div>
+        </div>
       </div>
 
       <div class="hero-content">
