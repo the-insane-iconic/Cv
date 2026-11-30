@@ -770,7 +770,7 @@ window.initApp = function () {
       const dotSize = 0.8;
       // Adapt dot color to current theme
       const isDarkMode = document.body.classList.contains('dark-mode') || document.documentElement.getAttribute('data-theme') === 'dark';
-      ctx.fillStyle = isDarkMode ? 'rgba(180, 160, 255, 0.18)' : '#C4B9A8';
+      ctx.fillStyle = isDarkMode ? 'rgba(56, 189, 248, 0.16)' : 'rgba(14, 165, 233, 0.12)';
 
       for (let x = spacing; x < w; x += spacing) {
         for (let y = spacing; y < h; y += spacing) {
